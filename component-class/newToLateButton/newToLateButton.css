@@ -1,0 +1,66 @@
+.bg-gray {
+    background-color: #8c8c8c;
+    margin: 0;
+    padding: 2rem;
+}
+
+.btn-new-to-late {
+    display: inline-flex;
+    align-items: center;
+    border: none;
+    cursor: pointer;
+    outline: none;
+    font-family: 'Segoe UI', sans-serif;
+    padding: 10px 25px;
+    border-radius: 15px; 
+    font-size: 16px;
+    font-weight: 500;
+    position: relative;
+    background-color: #6a6a6a;
+    
+    /* SEBELUM DIKLIK: Opasitas rendah (abu-abu halus) */
+    color: rgba(255, 255, 255, 0.67); 
+    
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2), 
+                inset 0 4px 8px rgba(0, 0, 0, 0.4);
+
+    /* Border Gradien */
+    border: 2px solid transparent;
+    background-image: linear-gradient(#6a6a6a, #6a6a6a), 
+                      linear-gradient(to right, #ffffff, #8c8c8c, #ffffff);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+
+    transition: all 0.2s ease;
+}
+
+/* Checkmark: Sembunyikan total & lebar 0 saat tidak aktif */
+.checkmark {
+    width: 0;
+    overflow: hidden;
+    opacity: 0;
+    margin-right: 0;
+    transition: all 0.2s ease;
+    font-weight: bold;
+}
+
+/* --- SETELAH DIKLIK (ACTIVE) --- */
+.btn-new-to-late.active {
+    color: rgba(255, 255, 255, 1); /* Teks jadi Putih Terang */
+}
+
+.btn-new-to-late.active .checkmark {
+    width: 20px;     /* Beri ruang untuk centang */
+    opacity: 1;      /* Munculkan centang */
+    margin-right: 8px;
+    color: #ffffff;
+}
+
+/* Efek Hover agar tidak terlalu gelap saat disentuh kursor */
+.btn-new-to-late:hover {
+    color: rgba(255, 255, 255, 0.81);
+}
+
+.btn-new-to-late.active:hover {
+    color: #ffffff;
+}

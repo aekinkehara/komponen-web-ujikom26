@@ -1,0 +1,189 @@
+* { box-sizing: border-box; }
+
+.bg-gray-preview {
+    background-color: #8c8c8c;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.card-container {
+    position: relative;
+    width: 400px;
+}
+
+.edit-unit-card {
+    background-color: #121212;
+    padding: 30px;
+    border-radius: 40px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+/* Tombol X di ujung atas samping (melayang) */
+.btn-close-corner {
+    position: absolute;
+    /* Posisinya digeser lebih keluar agar tidak menumpuk di dalam radius */
+    top: -12px; 
+    right: -12px; 
+    
+    /* Ukuran diperbesar dari 35px ke 45px */
+    width: 45px;
+    height: 45px;
+    
+    background-color: #2e1e16;
+    color: #8e7361;
+    
+    /* Border putih 1px agar lebih 'pop' */
+    border: 1px solid rgba(255, 255, 255, 0.9); 
+    
+    border-radius: 50%;
+    /* Ukuran ikon X diperbesar */
+    font-size: 26px;
+    font-weight: 300; /* Tipis agar elegan kyk iOS */
+    
+    cursor: pointer;
+    z-index: 100; /* Pastikan paling atas */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    /* Shadow agar terlihat melayang di atas card */
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
+    transition: all 0.2s ease-in-out;
+}
+
+.btn-close-corner:hover {
+    background-color: #3d2b1f;
+    border-color: rgba(255, 255, 255, 1);
+}
+
+.card-title {
+    color: white;
+    text-align: center;
+    font-size: 28px;
+    margin: 0 0 25px 0;
+    text-shadow: 0 0 10px rgba(255,255,255,0.2);
+}
+
+.form-body { display: flex; flex-direction: column; gap: 18px; }
+.input-row { display: flex; gap: 15px; }
+.form-group { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.form-group label { color: white; font-size: 13px; font-weight: 600; }
+
+/* Custom Dropdown Styling */
+.custom-select { position: relative; width: 100%; cursor: pointer; }
+
+.select-trigger {
+    padding: 12px 18px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+/* Theme Orange (Tenant) */
+.orange-theme .select-trigger {
+    background: #ffffff;
+    border: 1.5px solid #ff7b00;
+    box-shadow: 0 0 15px rgba(255, 123, 0, 0.4);
+    color: #333;
+}
+
+/* Theme Beige (Status) */
+.beige-theme .select-trigger {
+    background: #dfcdbf;
+    color: #5a4b41;
+}
+
+.arrow-icon {
+    width: 8px; height: 8px;
+    border-right: 2px solid #5a3d2b;
+    border-bottom: 2px solid #5a3d2b;
+    transform: rotate(45deg);
+    margin-top: -4px;
+    transition: 0.3s;
+}
+
+.custom-select.open .arrow-icon { transform: rotate(-135deg); margin-top: 4px; }
+
+.options-list {
+    display: none;
+    position: absolute;
+    top: 115%; left: 0; right: 0;
+    background: white;
+    border-radius: 15px;
+    padding: 8px;
+    z-index: 20;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.custom-select.open .options-list { display: block; }
+.option-item { padding: 10px 15px; border-radius: 10px; color: #333; font-size: 14px; }
+.option-item:hover { background: #fff5eb; color: #ff7b00; }
+
+/* Inputs */
+.beige-input {
+    background-color: #dfcdbf;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 16px;
+    color: #5a4b41;
+    font-size: 14px;
+    outline: none;
+    width: 100%;
+}
+
+/* Date Picker Indicator */
+.date-input::-webkit-calendar-picker-indicator {
+    background-color: #b58d72; 
+    padding: 5px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+
+/* Update Unit Button (Glassmorphism Feel) */
+.btn-glass-update {
+    width: 100%;
+    padding: 16px;
+    margin-top: 10px;
+    font-weight: 700;
+    font-size: 16px;
+    color: white;
+    cursor: pointer;
+    border-radius: 18px;
+    border: 1px solid transparent;
+    
+    /* Background dengan kombinasi gradien untuk border mengkilap */
+    background: 
+        linear-gradient(180deg, #1e0f0a 0%, #130a08 100%) padding-box, 
+        linear-gradient(to right, rgba(255,255,255,0.6), rgba(255,255,255,0.1), rgba(255,255,255,0.6)) border-box;
+    
+    /* Gabungan Shadow: Shadow luar (oranye & hitam) + Inner shadow (putih tipis) */
+    box-shadow: 
+        0 10px 20px rgba(0, 0, 0, 0.5),             /* Shadow dasar hitam */
+        0 0 15px rgba(255, 123, 0, 0.25),          /* Glow oranye lembut sesuai referensi */
+        inset 0 1px 1px rgba(255, 255, 255, 0.1);  /* Garis cahaya halus di bagian dalam atas */
+    
+    transition: all 0.3s ease;
+}
+
+/* Efek Hover: Glow oranye jadi lebih terang */
+.btn-glass-update:hover {
+    box-shadow: 
+        0 12px 25px rgba(0, 0, 0, 0.6),
+        0 0 20px rgba(255, 123, 0, 0.45);
+    filter: brightness(1.1);
+}
+
+/* Efek Klik */
+.btn-glass-update:active {
+    transform: scale(0.97);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.5);
+}

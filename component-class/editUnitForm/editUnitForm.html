@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="editUnitForm.css">
+</head>
+<body style="background-color: #1a1a1a; padding: 2rem; font-family: sans-serif;">
+
+    <div class="edit-unit-card">
+        <h2 class="card-title">Edit Unit</h2>
+
+        <div class="form-group">
+            <label>Tenant Name</label>
+            <div class="custom-select" id="unitDropdown">
+                <div class="select-trigger">
+                    <span>Update Unit</span>
+                    <div class="arrow-icon"></div>
+                </div>
+                <div class="options-list">
+                    <div class="option-item">Unit 1</div>
+                    <div class="option-item">Unit 2</div>
+                    <div class="option-item">Unit 3</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Unit Number</label>
+            <input type="number" class="small-input" value="1">
+        </div>
+
+        <div class="form-group">
+            <label>Lease Start</label>
+            <input type="date" class="small-input date-dropdown">
+        </div>
+
+        <button class="long-save-button">Update Unit</button>
+    </div>
+
+    <script>
+        const dropdown = document.getElementById('unitDropdown');
+        const trigger = dropdown.querySelector('.select-trigger');
+        const options = dropdown.querySelectorAll('.option-item');
+        const spanText = trigger.querySelector('span');
+
+        trigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            dropdown.classList.toggle('open');
+        });
+
+        options.forEach(option => {
+            option.addEventListener('click', () => {
+                spanText.innerText = option.innerText;
+                dropdown.classList.remove('open');
+            });
+        });
+
+        window.addEventListener('click', (e) => {
+            if (!dropdown.contains(e.target)) {
+                dropdown.classList.remove('open');
+            }
+        });
+    </script>
+</body>
+</html>

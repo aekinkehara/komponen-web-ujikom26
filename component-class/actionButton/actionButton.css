@@ -1,0 +1,66 @@
+/* Styling dasar untuk semua tombol action */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px; /* Jarak antara ikon dan teks */
+    padding: 10px 24px;
+    border-radius: 50px; /* Membuat bentuk kapsul (pill) */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.4); /* Border tipis putih transparan */
+    transition: all 0.3s ease;
+    width: fit-content;
+}
+
+/* Mengatur ukuran ikon agar seimbang dengan teks */
+.btn i {
+    font-size: 14px;
+}
+
+/* --- Styling Spesifik per Tombol --- */
+
+/* 1. Tombol View */
+.btn-view {
+    /* Gradient kecoklatan */
+    background: linear-gradient(145deg, #7a6b5e, #5a4b3d);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3), 
+                inset 0 1px 3px rgba(255, 255, 255, 0.3); /* Inner shadow untuk efek timbul */
+}
+.btn-view:hover {
+    background: linear-gradient(145deg, #887869, #6b5a4a);
+}
+
+/* 2. Tombol Edit */
+.btn-edit {
+    /* Gradient coklat kekuningan */
+    background: linear-gradient(145deg, #8b6e51, #695039);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3), 
+                inset 0 1px 3px rgba(255, 255, 255, 0.3);
+}
+.btn-edit:hover {
+    background: linear-gradient(145deg, #997a5b, #785d43);
+}
+
+/* 3. Tombol Delete */
+.btn-delete {
+    /* Gradient kemerahan/terracotta */
+    background: linear-gradient(145deg, #875c53, #6b4138);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3), 
+                inset 0 1px 3px rgba(255, 255, 255, 0.3);
+}
+.btn-delete:hover {
+    background: linear-gradient(145deg, #96675e, #7a4a40);
+}
+
+/* 4. Tombol Disabled (Tidak bisa diklik) */
+.btn-view-disabled {
+    /* Gradient abu-abu netral */
+    background: linear-gradient(145deg, #858585, #666666);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); /* Bayangan lebih tipis karena tidak aktif */
+    cursor: not-allowed;
+    opacity: 0.8;
+}

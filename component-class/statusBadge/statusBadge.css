@@ -1,0 +1,22 @@
+.badge {
+    padding: 10px 40px;
+    border-radius: 30px; /* Bentuk pill (pil) */
+    font-family: sans-serif;
+    font-weight: semi-bold;
+    color: #ffffff;
+    text-align: center;
+    width: fit-content;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2), inset 0 2px 4px rgba(255,255,255,0.2);
+    cursor: default;
+}
+
+/* Varian Hijau Muted */
+.paid-btn {
+    background: linear-gradient(180deg, #748c69 0%, #4b5f42 100%);
+}
+
+/* Varian Merah Kecoklatan */
+.unpaid-btn {
+    background: linear-gradient(180deg, #8a5a54 0%, #5e3b37 100%);
+}

@@ -1,0 +1,72 @@
+.bg-gray {
+    background-color: #8c8c8c;
+    margin: 0;
+    padding: 2rem;
+}
+
+.btn-send-reminder {
+    display: inline-flex;
+    align-items: center;
+    border: none;
+    cursor: pointer;
+    outline: none;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    padding: 12px 28px;
+    border-radius: 50px; 
+    font-size: 16px;
+    font-weight: 600;
+    position: relative;
+    background-color: #6a6a6a;
+    
+    /* SEBELUM DIKLIK: Putih dengan opacity 0.8 (tetap jelas tapi agak redup) */
+    color: rgba(255, 255, 255, 0.8); 
+    
+    /* Shadow: Luar & Inner Shadow di SEMUA sisi */
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2), 
+                inset 0 0 10px 2px rgba(0, 0, 0, 0.3);
+
+    /* Border Gradien khas iOS */
+    border: 2px solid transparent;
+    background-image: linear-gradient(#6a6a6a, #6a6a6a), 
+                      linear-gradient(to right, #ffffff, rgba(255,255,255,0.2), #ffffff);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+
+    transition: all 0.3s ease;
+}
+
+/* Checkmark: Muncul dengan animasi lebar dan opacity */
+.checkmark {
+    width: 0;
+    overflow: hidden;
+    opacity: 0;
+    margin-right: 0;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-weight: bold;
+    font-size: 18px;
+}
+
+/* --- STATE ACTIVE (SETELAH DIKLIK) --- */
+.btn-send-reminder.active {
+    color: rgba(255, 255, 255, 1); /* Teks jadi Putih Terang Nyala */
+    filter: brightness(1.1);       /* Efek 'Glow' tambahan */
+}
+
+.btn-send-reminder.active .checkmark {
+    width: 22px; 
+    opacity: 1;
+    margin-right: 10px;
+    color: #ffffff;
+}
+
+/* Hover effect */
+.btn-send-reminder:hover {
+    color: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25), 
+                inset 0 0 12px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Efek Klik (Feedback) */
+.btn-send-reminder:active {
+    transform: scale(0.96);
+}

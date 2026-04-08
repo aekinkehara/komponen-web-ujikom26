@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filter Button</title>
+    <link rel="stylesheet" href="newToLateButton.css">
+</head>
+<body class="bg-gray">
+
+    <button class="btn-new-to-late" id="filterBtn">
+        <span class="checkmark">✓</span>
+        Newest to Latest
+    </button>
+
+    <script>
+        const btn = document.getElementById('filterBtn');
+        
+        // Fungsi untuk tambah/hapus class 'active' saat diklik
+        btn.addEventListener('click', () => {
+            btn.classList.toggle('active');
+        });
+    </script>
+
+</body>
+</html>
